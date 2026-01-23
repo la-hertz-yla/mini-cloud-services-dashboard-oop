@@ -1,6 +1,6 @@
 #include "dashboard.h"
 #include <iostream>
-
+#include <string>
 using namespace std;
 
 void Dashboard::addService(const Service& service) {
