@@ -1,7 +1,5 @@
-#include <stdio.h>
 #include <string>
 #include <iostream>
-using namespace std;
 
 class Service {
 private:
@@ -21,6 +19,7 @@ public:
     void displayStatus() const;
     string getStatus() const;
     string getType() const;
+    int getId() const;
     int getRestartCount() const;   
 };
 

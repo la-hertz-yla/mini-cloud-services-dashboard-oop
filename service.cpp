@@ -53,6 +53,11 @@ string Service::getStatus() const {
     return status;
 }
 
+int  Service::getId() const {
+    return id;
+}
+
+
 string Service::getType() const {
     return type;
 }
