@@ -4,22 +4,22 @@
 using namespace std;
 
 class Dashboard {
-private:
-    vector<Service> services;
-  
-public:
+
+    private:
+        vector<Service*> services;  // vecteur de pointeurs
+
+    public:
+        ~Dashboard(); 
+
     // Ajouter un service au dashboard
-    void addService(const Service& service);
+        void addService(Service* service);
 
     // Afficher l'état de tous les services
-    void displayAllServices() const;
+        void displayAllServices() const;
 
     // Actions sur un service (par id)
-    void startService(int id);
-    void stopService(int id);
-    void restartService(int id);
-
-    // Compteur de services
-    int getServiceCount() const;
+        void startService(int id);
+        void stopService(int id);
+        void restartService(int id);
+        int getServiceCount() const;
 };
-

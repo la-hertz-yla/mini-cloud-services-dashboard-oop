@@ -3,7 +3,12 @@
 #include <string>
 using namespace std;
 
-void Dashboard::addService(const Service& service) {
+Dashboard::~Dashboard() {
+    for (Service* service : services)
+        delete service;
+}
+
+void Dashboard::addService(Service* service) {
     services.push_back(service);
     cout << "Service added to dashboard." << endl;
 }
@@ -15,16 +20,16 @@ void Dashboard::displayAllServices() const {
     }
 
     cout << "Services Dashboard :" << endl;
-    for (const auto& service : services) {
-        service.displayStatus();
+    for (const Service* service : services) {
+        service->displayStatus();
     }
 }
 
 // Démarrer un service par id
 void Dashboard::startService(int id) {
-    for (auto& service : services) {
-        if (service.getId() == id) {
-            service.start();
+    for (Service* service : services) {
+        if (service->getId() == id) {
+            service->start();
             return;
         }
     }
@@ -33,9 +38,9 @@ void Dashboard::startService(int id) {
 
 // Arrêter un service par id
 void Dashboard::stopService(int id) {
-    for (auto& service : services) {
-        if (service.getId() == id) {
-            service.stop();
+    for (Service* service : services) {
+        if (service->getId() == id) {
+            service->stop();
             return;
         }
     }
@@ -44,9 +49,9 @@ void Dashboard::stopService(int id) {
 
 // Redémarrer un service par id
 void Dashboard::restartService(int id) {
-    for (auto& service : services) {
-        if (service.getId() == id) {
-            service.restart();
+    for (Service* service : services) {
+        if (service->getId() == id) {
+            service->restart();
             return;
         }
     }
