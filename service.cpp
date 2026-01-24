@@ -21,34 +21,6 @@ void Service::start() {
         cout << "Service " << id << " started." << endl;
     }
 }
-
-// Arrêter le service
-void Service::stop() {
-    if(status == "stopped") {
-        cout << "Service " << id << " is already stopped." << endl;
-    }
-    else {
-        status = "stopped";
-        cout << "Service " << id << " stopped." << endl;
-    }
-}
-
-// Redémarrer le service
-void Service::restart() {
-    stop();
-    start();
-    restartCount++;  // compteur de redémarrage
-}
-
-// Afficher le statut complet
-void Service::displayStatus() const {
-    cout << "Service id: " << id
-         << ";Type: " << type
-         << ";Status: " << status
-         << ";RestartCount: " << restartCount
-         << endl;
-}
-
 // Getters
 string Service::getStatus() const {
     return status;
