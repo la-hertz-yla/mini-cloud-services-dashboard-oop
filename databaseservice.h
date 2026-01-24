@@ -1,9 +1,9 @@
-#ifndef WEBSERVICE_H
-#define WEBSERVICE_H
+#ifndef DATAVASESERVICE_H
+#define DATABASESERVICE_H
 #include "service.h"
 
 class DatabaseService : public Service {
-    
+
     public:
         DatabaseService(int id);
         void start() override;

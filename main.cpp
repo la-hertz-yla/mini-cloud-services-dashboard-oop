@@ -1,53 +1,50 @@
 #include <iostream>
-#include "service.h"
-#include "dashboard.h"
-#include "string"
+#include <string>
 using namespace std;
-    
+
+#include "dashboard.h"
+#include "webservice.h"
+#include "databaseservice.h"
+#include "cacheservice.h"
+#include "storageservice.h"
+
 int main() {
-    // Créer le dashboard
+
+    cout << "Mini Cloud Services Dashboard : " << endl;
+
+    // Création du dashboard
     Dashboard dashboard;
 
-    // Créer quelques services
-    Service s1(1, "Web");
-    Service s2(2, "Database");
-    Service s3(3, "Cache");
+    // Ajout des services
+    dashboard.addService(new WebService(1));
+    dashboard.addService(new DatabaseService(2));
+    dashboard.addService(new CacheService(3));
+    dashboard.addService(new StorageService(4));
 
-    // Ajouter les services au dashboard
-    dashboard.addService(s1);
-    dashboard.addService(s2);
-    dashboard.addService(s3);
+    cout << "Total services: "<<endl << dashboard.getServiceCount() << endl << endl;
 
-    cout << endl;
-
-    // Afficher tous les services
+    // Affichage initial
     dashboard.displayAllServices();
-    cout << endl;
 
-    // Démarrer quelques services
+    cout << "Start services : " << endl;
     dashboard.startService(1);
     dashboard.startService(2);
+    dashboard.startService(3);
+    dashboard.startService(4);
 
-    cout << endl;
     dashboard.displayAllServices();
-    cout << endl;
 
-    // Arrêter un service
-    dashboard.stopService(1);
+    cout << "Restart some services : " << endl;
+    dashboard.restartService(2);   // Database
+    dashboard.restartService(3);   // Cache
 
-    cout << endl;
     dashboard.displayAllServices();
-    cout << endl;
 
-    // Redémarrer un service
-    dashboard.restartService(2);
+    cout << "Stop some services :" << endl;
+    dashboard.stopService(1);      // Web
+    dashboard.stopService(4);      // Storage
 
-    cout << endl;
     dashboard.displayAllServices();
-    cout << endl;
-
-    // Afficher le nombre total de services
-    cout << "Total number of services: " << dashboard.getServiceCount() << endl;
-
     return 0;
 }
+

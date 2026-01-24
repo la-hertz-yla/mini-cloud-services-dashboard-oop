@@ -21,6 +21,15 @@ void Service::start() {
         cout << "Service " << id << " started." << endl;
     }
 }
+
+void Service::displayStatus() const {
+    cout << "Service id: " << id
+         << ";Type: " << type
+         << ";Status: " << status
+         << ";RestartCount: " << restartCount
+         << endl;
+}
+
 // Getters
 string Service::getStatus() const {
     return status;
